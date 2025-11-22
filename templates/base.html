@@ -1,0 +1,108 @@
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sistema Interno IESB</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="{% load static %}{% static 'css/bootstrap.min.css' %}"
+      rel="stylesheet"
+    />
+    <script>
+      // Aplica automaticamente as classes do Bootstrap nos inputs do Django
+      document.addEventListener("DOMContentLoaded", function () {
+        const inputs = document.querySelectorAll(
+          'input[type="text"], input[type="password"]'
+        );
+        inputs.forEach((input) => {
+          input.classList.add("form-control", "form-control-lg");
+          input.placeholder = " "; // truque para o label flutuante funcionar
+        });
+      });
+    </script>
+
+    <!-- Bootstrap -->
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+
+    <!-- Css -->
+    <style>
+      body {
+        background: #f8f9fa;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+      }
+      .card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+      .iesb-vermelho {
+        background-color: #c00000;
+        color: white;
+      }
+      .iesb-vermelho:hover {
+        background-color: #a00000;
+      }
+      .logo-img {
+        width: 180px;
+        margin-bottom: 20px;
+      }
+      .btn-vermelho {
+        background-color: #c00000;
+        border: none;
+        border-radius: 50px;
+        padding: 12px 40px;
+        font-weight: 600;
+        color: #f8f9fa;
+      }
+      .btn-vermelho:hover {
+        background-color: #a00000;
+        color: #f8f9fa;
+      }
+      footer {
+        margin-top: 30px;
+        color: #666;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-5 col-lg-4">
+          <div class="card p-5 text-center">
+            <img
+              src="{% static 'img/iesb-logo.png' %}"
+              alt="Logo IESB"
+              class="logo-img mx-auto d-block"
+            />
+
+            <h4 class="text-dark mb-4">Sistema Interno</h4>
+
+            {% if messages %} {% for message in messages %}
+            <div class="alert alert-success alert-dismissible fade show">
+              {{ message }}
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+              ></button>
+            </div>
+            {% endfor %} {% endif %} {% block content %}{% endblock %}
+          </div>
+
+          <div class="text-center mt-4 text-muted">
+            <small
+              >© 2025 Centro Universitário IESB — Todos os direitos
+              reservados</small
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap -->
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+  </body>
+</html>

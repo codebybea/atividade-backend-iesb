@@ -1,0 +1,49 @@
+# Django 
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Banco de dados e mídia 
+media/
+*.sqlite3
+
+# Virtual environment 
+venv/
+.venv/
+env/
+ENV/
+
+# PyCharm / VS Code / IDEs
+.idea/
+.vscode/
+*.code-workspace
+*.iml
+*.iws
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Arquivos temporários e backup
+*~
+*.swp
+*.bak
+*.tmp
+*.cache
+
+# Arquivos de ambiente 
+.env
+.env.local
+.env.*.local
+
+# Static coletado 
+staticfiles/
+collected_static/
+
